@@ -4,14 +4,14 @@
 
 ### Build. Analyze. Document.
 
-An animated one-page portfolio for three graduating BSIT students, built on WordPress, hosted on Pantheon and installable as an app.
+A cinematic, motion-driven one-page portfolio for three graduating BSIT students, built on WordPress, hosted on Pantheon and installable as an app.
 
-![Version](https://img.shields.io/badge/version-4.4.0-E8431A?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-6.7.0-E8431A?style=for-the-badge)
 ![WordPress](https://img.shields.io/badge/WordPress-site-007F73?style=for-the-badge&logo=wordpress&logoColor=white)
 ![Pantheon](https://img.shields.io/badge/hosted_on-Pantheon-5B45E0?style=for-the-badge)
 ![PWA](https://img.shields.io/badge/installable-PWA-0B0B0F?style=for-the-badge)
 
-**[Live site](https://dev-sal-val-an.pantheonsite.io/)** · **[Repository](https://github.com/javiernarn/Team-alpha-SalVanAn-portfolio-Cloud-Computing/tree/master)**
+**[Live site](https://dev-sal-val-an-portfolio.pantheonsite.io/)** · **[Repository](https://github.com/javiernarn/Team-alpha-SalVanAn-portfolio-Cloud-Computing/tree/master)**
 
 </div>
 
@@ -29,13 +29,16 @@ Each member owns one colour, one role and one part of the project cycle.
 
 ## Highlights
 
-- **One long page** with scroll-spy navigation, reveal animations and a progress bar
-- **Dark and light themes**, saved per visitor
-- **Skills & Services in one list**, filterable by member, with the skills shown as tags on each service
-- **Project cards with screenshots**, filterable by member
-- **Contact built in**: per-member cards, copy buttons, and a form that opens the visitor's email app
-- **Installable PWA** with offline page and service worker
-- **No build tools**: plain HTML, CSS, JS and PHP
+- **One long page:** Home and team, Showreel, About with member profiles, Skills & Services, Projects, Experience, call to action, Contact and end credits
+- **Cinematic motion:** preloader, WebGL aurora hero, film-camera showreel, self-drawing timeline, smooth scrolling (GSAP, ScrollTrigger, Lenis, SplitText, Flip)
+- **Background music** with an Enter screen (with or without sound) and a pause button
+- **Project screenshots** open in a viewer with zoom, pan and rotate, plus a magnifier cursor on desktop
+- **Member filters** for services and projects
+- **Dark and light themes**, saved per visitor (dark by default)
+- **Contact:** per-member cards, copy buttons and a form that opens the visitor's email app
+- **Accessibility:** skip link, visible focus outlines, image descriptions and reduced-motion support
+- **Installable PWA** with offline page, bottom tab bar on mobile
+- **No build tools:** HTML, CSS, JavaScript and PHP, with libraries bundled locally
 
 ---
 
@@ -98,36 +101,15 @@ Web and mobile management system with OTP sign-in.<br>
 └── salvalan-portfolio/
     ├── salvalan-portfolio.php
     ├── template.php
-    ├── parts/
-    │   ├── header.html
-    │   └── footer.html
-    ├── sections/
-    │   ├── home.html
-    │   ├── about.html
-    │   ├── services.html
-    │   ├── projects.html
-    │   ├── experience.html
-    │   └── contact.html
+    ├── parts/       header.html, footer.html
+    ├── sections/    home, reel, band, about, services, projects,
+    │                experience, cta, contact, credits (.html)
     └── assets/
-        ├── css/sva.css
-        ├── js/sva.js
-        ├── fonts/
-        │   ├── space-grotesk-latin-wght-normal.woff2
-        │   └── manrope-latin-wght-normal.woff2
-        └── img/
-            ├── jonee.jpg
-            ├── mariel.jpg
-            ├── diane.jpg
-            ├── atms-home.jpg
-            ├── occdl-home.jpg
-            ├── sclf-home.jpg
-            ├── ak-admin-web.jpg
-            ├── ak-mobile-home.jpg
-            ├── ak-mobile-login.jpg
-            ├── icon-192.png
-            ├── icon-512.png
-            ├── icon-maskable-512.png
-            └── apple-touch-icon.png
+        ├── css/     sva, sva-motion, sva-fx, sva-fx2, sva-fix
+        ├── js/      sva, sva-motion, sva-fx, sva-fx2, sva-sound, sva-fix, vendor/
+        ├── audio/   sunburst.mp3
+        ├── fonts/   Space Grotesk, Manrope
+        └── img/     photos, screenshots, showreel frames, seal, app icons
 ```
 
 `salvalan-portfolio/` is the project folder. It goes in `wp-content/plugins/`.
@@ -150,8 +132,12 @@ The site joins every file in `sections/` (in the order set by `SVA_SECTIONS`), s
 | - | - |
 | `salvalan-portfolio.php` | Settings schema, `{{placeholder}}` filling, Home page build, redirects, asset loading, PWA routes, settings page |
 | `template.php` | Replaces the theme template for the portfolio page |
-| `assets/css/sva.css` | Design tokens, dark and light themes, layout, animations |
-| `assets/js/sva.js` | Theme toggle, scroll-spy, reveal, drawer, filters, copy buttons, contact form, install button, service worker |
+| `assets/css/sva.css` | Design tokens, themes, layout |
+| `assets/css/sva-motion, sva-fx, sva-fx2, sva-fix .css` | Motion, effects and later fixes, loaded in that order |
+| `assets/js/sva.js` | Theme, navigation, filters, copy, contact form, install, service worker |
+| `assets/js/sva-motion, sva-fx, sva-fx2 .js` | Scroll scenes, showreel, visual effects |
+| `assets/js/sva-sound.js` | Enter screen and music |
+| `assets/js/sva-fix.js` | Team cards, image viewer, magnifier |
 
 **Brand colours**
 
@@ -205,7 +191,7 @@ git clone <your Pantheon site Git URL> salvalan-site
 cd salvalan-site
 cp -r /path/to/salvalan-portfolio wp-content/plugins/
 git add wp-content/plugins/salvalan-portfolio
-git commit -m "Update SalValAn portfolio to 4.4.0"
+git commit -m "Update SalValAn portfolio to 6.7.0"
 git push origin master
 ```
 
@@ -242,6 +228,10 @@ Open **Settings → SalValAn** in wp-admin.
 | Year ATMS was built | Experience timeline | "Earlier project" |
 | Team project name | Projects section | SalValAn Cloud Portfolio |
 | Team story / Mission | About section | built-in text |
+| Biography (one per member) | Member profiles in About | built-in text |
+| Career objective (one per member) | Member profiles, hidden while empty | empty |
+| Showreel video | Plays behind the showreel opening card | empty |
+| Background music | Replace the track, or type `off` | built-in |
 | Contact form shortcode | Replaces the built-in email form (optional) | empty |
 
 ## Editing content
@@ -255,12 +245,12 @@ Content is edited on the **Edit page** screen in wp-admin, on localhost first an
 3. Change the text you want, for example a project description, a skill tag or an experience entry. Keep the HTML tags around the text as they are.
 4. Click **Update**, then open the site and reload to check it.
 
-Project links, Jonee's email, the team story and the mission are changed in **Settings → SalValAn** instead.
+Project links, Jonee's email, the team story, mission, biographies and career objectives are changed in **Settings → SalValAn** instead.
 
 | To change | Where |
 | - | - |
 | Text, skills, services, projects, experience, contact details | **Pages → Home → Edit** |
-| Project links, Jonee's email, team story, mission, project name | **Settings → SalValAn** |
+| Project links, Jonee's email, team story, mission, biographies, objectives, music, video | **Settings → SalValAn** |
 | Photos and screenshots | Replace the file in `assets/img/` with one of the same name |
 | Colours and layout | `assets/css/sva.css` |
 
@@ -299,6 +289,14 @@ The site serves `/salvalan-manifest`, `/salvalan-sw` (service worker) and `/salv
 | Contact form opens the email app | Intended. Use a form shortcode for a server-side form |
 
 </details>
+
+---
+
+## Credits
+
+- Music: *Sunburst* by Tobu & Itro
+- Motion: GSAP and its plugins, Lenis
+- Fonts: Space Grotesk, Manrope
 
 ---
 

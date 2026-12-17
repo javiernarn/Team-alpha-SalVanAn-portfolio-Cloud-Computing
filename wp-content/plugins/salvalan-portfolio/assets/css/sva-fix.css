@@ -80,3 +80,6 @@ html.mo .reel .fm figcaption{bottom:calc(12vh + 14px)}
  .mag span{position:absolute;left:39px;top:39px;width:0;height:0;display:grid;place-items:center;white-space:nowrap;font:700 .66rem var(--bd);letter-spacing:.1em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
  .mag.lbl span{opacity:1}
 }
+
+.sva .prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0 40px}
+.sva .prof p{text-align:left;hyphens:manual}
